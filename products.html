@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Capstone Shop — Products</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <img src="https://images.seeklogo.com/logo-png/42/1/capstone-logo-png_seeklogo-428975.png" alt="logo" class="logo-img">
+        <span>Capstone<span>Shop</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html">Cart</a>
+      </nav>
+
+      <div class="controls">
+        <input id="search" type="search" placeholder="Search products..." aria-label="Search products">
+        <button id="themeToggle" aria-label="Toggle theme">🌙</button>
+        <button id="cartToggle" aria-label="Open cart">Cart (<span id="cartCount">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap main-grid">
+    <!-- Sidebar filters -->
+    <aside class="filters" aria-label="Filters">
+      <h3>Filters</h3>
+      <label>Category
+        <select id="filterCategory">
+          <option value="all">All</option>
+        </select>
+      </label>
+      <label>Max price
+        <input id="filterPrice" type="number" placeholder="No limit">
+      </label>
+      <label>
+        <input id="inStock" type="checkbox"> In stock only
+      </label>
+      <button id="resetFilters">Reset</button>
+    </aside>
+
+    <!-- Products list -->
+    <section class="product-area" aria-live="polite">
+      <div class="toolbar">
+        <div id="resultsInfo"></div>
+        <label>Sort
+          <select id="sortBy">
+            <option value="default">Default</option>
+            <option value="price-asc">Price ↑</option>
+            <option value="price-desc">Price ↓</option>
+            <option value="rating-desc">Top Rated</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="products" class="products-grid" role="list"></div>
+    </section>
+
+    <!-- Cart panel is shared (kept outside main so it overlays) -->
+  </main>
+
+  <footer class="wrap footer">
+    <small>Capstone Shop — Demo • Built with HTML/CSS/JS • Responsive & optimized</small>
+  </footer>
+
+  <!-- Cart panel (shared) -->
+  <aside id="cartPanel" class="cart" aria-label="Shopping cart" hidden>
+    <h3>Your Cart</h3>
+    <ul id="cartItems"></ul>
+    <div class="cart-bottom">
+      <div>Total: ₹<span id="cartTotal">0.00</span></div>
+      <button id="checkoutBtn">Checkout</button>
+    </div>
+  </aside>
+</body>
+</html>
